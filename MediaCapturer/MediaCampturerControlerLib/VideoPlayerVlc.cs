@@ -548,7 +548,7 @@ namespace MediaCampturerControlerLib
         {
             ThreadPool.QueueUserWorkItem(_ =>
             {
-                trackBarVideo.Invoke((MethodInvoker)delegate
+                this.Invoke((MethodInvoker)delegate
                 {
 
                     usandoTrackbar = true;

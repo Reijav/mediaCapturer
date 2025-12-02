@@ -16,6 +16,9 @@ namespace CameraCapturer
 
         private UserControlTest ControlTest1;
         private UserControlVideoCapturer VideoCapturer1;
+        //private UserControlVideoCapturerPlus VideoCapturer1;
+
+        //private UserControlMediaFoundation VideoCapturer1;
 
         public UserControlTest ControlTest
         {
@@ -36,6 +39,9 @@ namespace CameraCapturer
                 if (VideoCapturer1 == null)
                 {
                     VideoCapturer1 = new UserControlVideoCapturer();
+                    //VideoCapturer1 = new UserControlFFmpeg();
+                    //   VideoCapturer1 = new UserControlVideoCapturer();
+                    // VideoCapturer1 = new UserControlVideoCapturerPlus();
                     VideoCapturer1.Anchor = AnchorStyles.Bottom | AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
                   
                     VideoCapturer1.Size = new Size(this.Size.Width,this.Size.Height-80);

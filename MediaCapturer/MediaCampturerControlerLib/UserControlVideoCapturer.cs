@@ -17,6 +17,7 @@ using Accord.Video.VFW;
 using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Runtime.Serialization;
+using System.Diagnostics;
 
 namespace MediaCampturerControlerLib
 {
@@ -26,16 +27,30 @@ namespace MediaCampturerControlerLib
 
         public string path { get; set; }
 
+        public string pathTemp { get; set; }
+
+        public string pathffempeg { get; set; }
+
         private List<string> PathImagenesPr;
 
         private object obj = new object();
         private object obj2 = new object();
 
+        private object objCapturando = new object();
+
         private long ticksInicioGrabado = 0;
 
-        private VideoCodec videoCodecGrabacion = VideoCodec.MPEG4;
+        private VideoCodec videoCodecGrabacion = VideoCodec.Default;
         private string contenedorExtencion = "avi";
         private string pathDispositivoDefecto = AppContext.BaseDirectory + "dispositivodefecto.txt";
+
+        private bool clonarImagenVideo = false;
+
+        public event EventHandler<ProcesoRealizadoEventArgs> CopiaRealizada;
+
+        public event EventHandler<VideoGrabadoEventArgs> VideoGrabado;
+
+        private ServicioOptimizacionVideo servicioOptimizacionVideo;
 
         public PropiedadesDispositivo DispositivoPorDefecto
         {
@@ -102,15 +117,21 @@ namespace MediaCampturerControlerLib
 
                             lock (obj)
                             {
-                                imageListCaptured.Images.Add(pathImagen, imagenCapt);
-                                var listViewIte = new ListViewItem()
-                                {
-                                    Name = pathImagen,
-                                    Text = Path.GetFileName(pathImagen),
-                                    ImageIndex = imageListCaptured.Images.IndexOfKey(pathImagen),
-                                };
 
-                                listViewImages.Items.Add(listViewIte);
+                                if (InvokeRequired)
+                                {
+                                    this.Invoke((MethodInvoker)delegate
+                                    {
+                                        AgregarMiniImagenesCapturadas(pathImagen, imagenCapt);
+
+                                    });
+                                }
+                                else
+                                {
+                                    AgregarMiniImagenesCapturadas(pathImagen, imagenCapt);
+                                }
+
+
                             }
 
 
@@ -131,6 +152,21 @@ namespace MediaCampturerControlerLib
                 }
                 );
             }
+        }
+
+        private void AgregarMiniImagenesCapturadas(string pathImagen, Bitmap imagenCapt)
+        {
+            imageListCaptured.Images.Add(pathImagen, imagenCapt);
+            var listViewIte = new ListViewItem()
+            {
+                Name = pathImagen,
+                Text = Path.GetFileName(pathImagen),
+                ImageIndex = imageListCaptured.Images.IndexOfKey(pathImagen),
+            };
+
+
+
+            listViewImages.Items.Add(listViewIte);
         }
 
         private List<string> PathVideosPr;
@@ -187,23 +223,29 @@ namespace MediaCampturerControlerLib
                          lock (obj)
                          {
 
-                             imageListVideos.Images.Add(pathVideo, imagen);
-                             var listViewIte = new ListViewItem()
+                             if (InvokeRequired)
                              {
-                                 Name = pathVideo,
-                                 Text = Path.GetFileName(pathVideo),
-                                 ImageIndex = imageListVideos.Images.IndexOfKey(pathVideo),
-                             };
-                             listaViewItems.Add(listViewIte);
-                            //listViewIamgenesVideos.Items.Add(listViewIte);
-                        }
+                                 this.Invoke((MethodInvoker)delegate
+                                 {
+                                     AgregarMiniImagenesVideos(pathVideo, listaViewItems, imagen);
+
+                                 });
+                             }
+                             else
+                             {
+                                 AgregarMiniImagenesVideos(pathVideo, listaViewItems, imagen);
+                             }
+
+
+
+                         }
 
 
                      }
                      catch (Exception er)
                      {
-                        //error = true;
-                        msgerror += msgerror + "\n";
+
+                         msgerror += msgerror + "\n";
 
                          Assembly myAssembly = Assembly.GetExecutingAssembly();
                          Stream myStream = myAssembly.GetManifestResourceStream("MediaCampturerControlerLib.imagenVideoDefault.jpg");
@@ -219,8 +261,8 @@ namespace MediaCampturerControlerLib
                                  ImageIndex = imageListVideos.Images.IndexOfKey(pathVideo),
                              };
                              listaViewItems.Add(listViewIte);
-                            //listViewIamgenesVideos.Items.Add(listViewIte);
-                        }
+                             //listViewIamgenesVideos.Items.Add(listViewIte);
+                         }
                      }
                  });
                 listViewIamgenesVideos.Items.AddRange(listaViewItems.ToArray());
@@ -234,6 +276,20 @@ namespace MediaCampturerControlerLib
 
 
             }
+        }
+
+        private void AgregarMiniImagenesVideos(string pathVideo, List<ListViewItem> listaViewItems, Bitmap imagen)
+        {
+            imageListVideos.Images.Add(pathVideo, imagen);
+
+            var listViewIte = new ListViewItem()
+            {
+                Name = pathVideo,
+                Text = Path.GetFileName(pathVideo),
+                ImageIndex = imageListVideos.Images.IndexOfKey(pathVideo),
+            };
+            listaViewItems.Add(listViewIte);
+            //listViewIamgenesVideos.Items.Add(listViewIte);
         }
 
         private List<String> ArchivosEliminadosPr;
@@ -270,18 +326,24 @@ namespace MediaCampturerControlerLib
 
         private string nombreArchivoVideo;
         private Image imagenVideo;
+        private Image imagenVideoPreview;
 
 
         public UserControlVideoCapturer()
         {
             InitializeComponent();
             this.path = @"c:\temp\capturador";
-            this.PathImagenesPr = new List<string>();
+            this.pathTemp = @"d:\temp\capturador";
+            this.pathffempeg = @"C:\InternalViewData\ffmpeg";
+            this.PathImagenesPr                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    = new List<string>();
             this.PathVideosPr = new List<string>();
             this.ArchivosEliminadosPr = new List<string>();
 
             this.buttonMinimizar.Visible = false;
             buttonMaximizar.Visible = false;
+            this.CopiaRealizada += CopiaMediaRealizada;
+
+            this.servicioOptimizacionVideo = new ServicioOptimizacionVideo(this.pathffempeg);
         }
 
 
@@ -296,16 +358,19 @@ namespace MediaCampturerControlerLib
             }
 
             this.path = path;
+            this.pathffempeg = path + "\\ffmpeg";
             this.PathImagenesPr = new List<string>();
             this.PathVideosPr = new List<string>();
             this.ArchivosEliminadosPr = new List<string>();
 
             this.buttonMinimizar.Visible = false;
             buttonMaximizar.Visible = false;
+            this.CopiaRealizada += CopiaMediaRealizada;
+            this.servicioOptimizacionVideo = new ServicioOptimizacionVideo(this.pathffempeg);
         }
 
 
-        public UserControlVideoCapturer(string path, string pathDispositivoDefecto)
+        public UserControlVideoCapturer(string path, string pathTemp, string pathffempeg, string pathDispositivoDefecto)
         {
             InitializeComponent();
             DirectoryInfo dirinfo = new DirectoryInfo(path);
@@ -314,14 +379,36 @@ namespace MediaCampturerControlerLib
                 dirinfo.Create();
             }
 
+            if (String.IsNullOrEmpty(pathTemp.Trim()))
+            {
+                pathTemp = path;
+            }
+            else
+            {
+                DirectoryInfo dirinfoTemp = new DirectoryInfo(pathTemp);
+                if (!dirinfoTemp.Exists)
+                {
+                    dirinfoTemp.Create();
+                }
+            }
+
+            
+
             this.path = path;
+            this.pathTemp= pathTemp;
+
+            
+
             this.PathImagenesPr = new List<string>();
             this.PathVideosPr = new List<string>();
             this.ArchivosEliminadosPr = new List<string>();
+            this.pathffempeg = pathffempeg;
 
             this.buttonMinimizar.Visible = false;
             buttonMaximizar.Visible = false;
             this.pathDispositivoDefecto = pathDispositivoDefecto + "dispositivodefecto.txt";
+            this.CopiaRealizada += CopiaMediaRealizada;
+            this.servicioOptimizacionVideo = new ServicioOptimizacionVideo(this.pathffempeg);
         }
 
 
@@ -454,8 +541,19 @@ namespace MediaCampturerControlerLib
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="newFrameEventArgs"></param>
-        private void CapturandoImagen(object sender, NewFrameEventArgs newFrameEventArgs)
+        private void CapturandoImagen2(object sender, NewFrameEventArgs newFrameEventArgs)
         {
+
+            //Task.Factory.StartNew(() =>
+            //{
+
+            //this.Invoke((MethodInvoker)delegate
+            //{
+            //lock (objCapturando)
+            //{
+
+
+
             if (MiWebCam != null && MiWebCam.IsRunning)
             {
 
@@ -473,17 +571,35 @@ namespace MediaCampturerControlerLib
                     if (Convert.ToDecimal(lapsoTiempoTS.TotalMilliseconds) > (1000.0m / MiWebCam.VideoResolution.AverageFrameRate))
                     {
 
+                        Bitmap imagenVideo = newFrameEventArgs.Frame;
+
+
+
+                        //if (Height != MiWebCam.VideoResolution.FrameSize.Height)
+                        //{
+                        //    imagenVideo = BitmapUtils.EscalarImagen(imagenVideo, MiWebCam.VideoResolution.FrameSize.Height, MiWebCam.VideoResolution.FrameSize.Width);
+                        //}
+                        //else
+                        //{
+                        //    imagenVideo = newFrameEventArgs.Frame;
+                        //}
+
                         //imagenVideo= Clone<Bitmap>(newFrameEventArgs.Frame);
 
-                        imagenVideo = (Bitmap)newFrameEventArgs.Frame.Clone();
-                        
+                        //imagenVideo = (Bitmap)newFrameEventArgs.Frame.Clone();
+
+                        if (clonarImagenVideo)
+                        {
+                            imagenVideoPreview = (Bitmap)imagenVideo.Clone();
+                            clonarImagenVideo = false;
+                        }
 
                         if (!pararGrabar && buttonGrabar.Text == PARAR_GRABAR && FileWriter != null && FileWriter.IsOpen)
                         {
                             try
                             {
                                 FileWriter.WriteVideoFrame((Bitmap)imagenVideo, totalTiempoTS);
-                                
+
                                 if (totalTiempoTS.TotalMilliseconds > 30000)
                                 {
                                     FileWriter.Flush();
@@ -494,24 +610,28 @@ namespace MediaCampturerControlerLib
                             catch (AccessViolationException ex)
                             {
                                 FileWriter.WriteVideoFrame(newFrameEventArgs.Frame);
-                                MessageBox.Show(this, "Error " + ex);
+                               // MessageBox.Show(this, "Error " + ex);
                             }
 
                             catch (Exception er)
                             {
-                               // Console.WriteLine(er.Message);
+                                Console.WriteLine(er.Message);
                                 //FileWriter.WriteVideoFrame(newFrameEventArgs.Frame);
                                 // MessageBox.Show(this,this,"Error " + er.Message);
                             }
                         }
-                        //else
-                        //{
-                        //    imagenVideo = (Bitmap)newFrameEventArgs.Frame.Clone();
-                        //}
-                   }
+                    }
                 }
 
             }
+
+            //}
+            //});
+
+            // });
+
+
+
         }
 
 
@@ -575,9 +695,10 @@ namespace MediaCampturerControlerLib
 
         private void buttonGrabarVideo_Click(object sender, EventArgs e)
         {
+            clonarImagenVideo = true;
+            
 
-
-            if (buttonGrabar.Text == PARAR_GRABAR)  //CUANDO ESTÁ GRABANDO (y se da clic para PARAR DE GRABAR)
+            if (buttonGrabar.Text == PARAR_GRABAR)  //  CUANDO ESTÁ GRABANDO (y se da clic para PARAR DE GRABAR)
             {
 
                 buttonGrabar.Text = GRABAR_VIDEO;
@@ -600,22 +721,43 @@ namespace MediaCampturerControlerLib
                         FileWriter.Close();
                         FileWriter.Dispose();
                         FileWriter = null;
+
+                        if (VideoGrabado != null)
+                        {
+                            VideoGrabado.Invoke(this, new VideoGrabadoEventArgs(nombreArchivoVideo));
+                        }
+
+                        //pictureBoxProgress.Visible = true;
+                        //buttonObtenerVideo.Enabled = false;
+                        //buttonGrabar.Enabled = false;
+                        //buttonCapturarImg.Enabled = false;
+                        //buttonAgregarDesdeArchivo.Enabled = false;
+
+
+                        //Task.Factory.StartNew(() =>
+                        //{
+                        //    OptimizarVideo(nombreArchivoVideo, $"{path}\\bk.avi");
+
+                        //});
+
+
                     }
                     catch (Exception er)
                     {
                         MessageBox.Show(this, er.Message);
                     }
 
-
-
-
                     Task.Factory.StartNew(() =>
                     {
                         listViewIamgenesVideos.Invoke((MethodInvoker)delegate
                         {
-                            if (imagenVideo != null  )
+                            while (clonarImagenVideo)
                             {
-                                imageListVideos.Images.Add(nombreArchivoVideo, imagenVideo);
+
+                            }
+                            if (imagenVideoPreview != null)
+                            {
+                                imageListVideos.Images.Add(nombreArchivoVideo, imagenVideoPreview);
                                 listViewIamgenesVideos.Items.Add(nombreArchivoVideo, Path.GetFileName(nombreArchivoVideo), imageListVideos.Images.IndexOfKey(nombreArchivoVideo));
                                 listViewIamgenesVideos.Refresh();
                                 labelCntImgVideos.Text = listViewIamgenesVideos.Items.Count.ToString();
@@ -629,7 +771,7 @@ namespace MediaCampturerControlerLib
 
                 }
             }
-            else  //CUANDO ESTA SIN GRABAR Y SE DA CLIC PARA EMPEZAR A GRABAR
+            else if(buttonGrabar.Text == GRABAR_VIDEO) //CUANDO ESTA SIN GRABAR Y SE DA CLIC PARA EMPEZAR A GRABAR
             {
                 pararGrabar = false;
                 if ((MiWebCam == null || !MiWebCam.IsRunning) && comboBoxDispositivos.SelectedIndex >= 0)
@@ -650,7 +792,7 @@ namespace MediaCampturerControlerLib
                     timerRecording.Start();
                     ticksInicioGrabado = DateTime.Now.Ticks;
                     buttonGrabar.ImageIndex = 0;
-                    nombreArchivoVideo = $"{path}\\{DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss-fff")}.{contenedorExtencion}";
+                    nombreArchivoVideo = $"{pathTemp}\\{DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss-fff")}.{contenedorExtencion}";
                     numeroPrevio = DateTime.Now.Ticks;
                     horaInicioGrabacion = numeroPrevio;
                     int h = MiWebCam.VideoResolution.FrameSize.Height;
@@ -658,7 +800,7 @@ namespace MediaCampturerControlerLib
 
                     PathVideosPr.Add(nombreArchivoVideo);
 
-                    int bitrate = (MiWebCam.VideoResolution.BitCount) * h * w; 
+                    int bitrate = (MiWebCam.VideoResolution.BitCount) * h * w;
                     int fotogramasPorSegundo = MiWebCam.VideoResolution.AverageFrameRate;
                     label2.Text = fotogramasPorSegundo.ToString() + " fps";
                     try
@@ -677,9 +819,9 @@ namespace MediaCampturerControlerLib
                         buttonGrabar.Text = PARAR_GRABAR;
 
                     }
-                    catch
+                    catch(Exception ex)
                     {
-
+                        Console.Write(ex.Message);
                     }
 
 
@@ -692,6 +834,40 @@ namespace MediaCampturerControlerLib
                 }
 
             }
+
+        }
+
+        private void CopiaMediaRealizada(object sender, ProcesoRealizadoEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                this.Invoke(new Action(() =>
+                {
+                    this.pictureBoxProgress.Visible = false;
+                    buttonObtenerVideo.Enabled = true;
+                    buttonGrabar.Enabled = true;
+                    buttonCapturarImg.Enabled = true;
+                    buttonAgregarDesdeArchivo.Enabled = true;
+                }
+));
+            }
+            else
+            {
+                this.pictureBoxProgress.Visible = false;
+                buttonObtenerVideo.Enabled = true;
+                buttonGrabar.Enabled = true;
+                buttonCapturarImg.Enabled = true;
+                buttonAgregarDesdeArchivo.Enabled = true;
+            }
+
+
+        }
+
+
+        private void OptimizarVideo(String argArchivo, String argNuevoArchivo)
+        {
+
+            this.servicioOptimizacionVideo.OptimizarVideo(argArchivo, argNuevoArchivo);
 
         }
 
@@ -712,7 +888,7 @@ namespace MediaCampturerControlerLib
                         var Imagen = videoSourcePlayerCamera.GetCurrentVideoFrame();
                         if (Imagen != null)
                         {
-                            Imagen.Save(memory,ImageFormat.Bmp);
+                            Imagen.Save(memory, ImageFormat.Bmp);
                             byte[] bytes = memory.ToArray();
                             fs.Write(bytes, 0, bytes.Length);
                             imageListCaptured.Images.Add(nombreArchivo, Imagen);
@@ -742,7 +918,11 @@ namespace MediaCampturerControlerLib
         private void buttonConectarDispositivo_Click(object sender, EventArgs e)
         {
 
+
             CerrarWebCam();
+
+            
+
             if (buttonObtenerVideo.Text != DESCONECTAR)
             {
 
@@ -756,7 +936,7 @@ namespace MediaCampturerControlerLib
 
                     MiWebCam = new VideoCaptureDevice(nombreVideo);
                     MiWebCam.VideoResolution = MiWebCam.VideoCapabilities[comboBoxCapabilitis.SelectedIndex];
-
+                    MiWebCam.SnapshotResolution = MiWebCam.VideoCapabilities[comboBoxCapabilitis.SelectedIndex];
 
 
                     int alto = MiWebCam.VideoResolution.FrameSize.Height * videoSourcePlayerCamera.Width / MiWebCam.VideoResolution.FrameSize.Width;
@@ -793,15 +973,15 @@ namespace MediaCampturerControlerLib
                         MiWebCam.CrossbarVideoInput = MiWebCam.AvailableCrossbarVideoInputs[comboBoxInputs.SelectedIndex];
                     }
 
-                    MiWebCam.NewFrame += new NewFrameEventHandler(CapturandoImagen);
+                    MiWebCam.NewFrame += new NewFrameEventHandler(CapturandoImagen2);
 
 
-
+                    
+                    
 
                     OpenVideoSource(MiWebCam);
 
-                    // videoSourcePlayerCamera.NewFrame += CapturandoImagen;
-
+                    
 
                     try
                     {
@@ -828,6 +1008,8 @@ namespace MediaCampturerControlerLib
                     buttonObtenerVideo.ImageIndex = 4;
 
                     buttonMaximizar_Click(sender, e);
+
+                    
 
                 }
                 else
@@ -861,7 +1043,9 @@ namespace MediaCampturerControlerLib
 
             videoSourcePlayerCamera.VideoSource = source;
 
-            videoSourcePlayerCamera.VideoSource.NewFrame += new NewFrameEventHandler(CapturandoImagen);
+            //   videoSourcePlayerCamera.VideoSource.NewFrame += new NewFrameEventHandler(CapturandoImagen);
+
+
 
             videoSourcePlayerCamera.Start();
 
@@ -914,25 +1098,32 @@ namespace MediaCampturerControlerLib
 
         private void AnimacionTick()
         {
-
-
-            labelTiempoGrabacion.Invoke((MethodInvoker)delegate
+            Task.Factory.StartNew(() =>
             {
+                this.Invoke((Action)delegate
+                {
 
-                if (buttonGrabar.ImageIndex == 5)
-                    buttonGrabar.ImageIndex = 6;
-                else
-                    buttonGrabar.ImageIndex = 5;
+                    if (buttonGrabar.ImageIndex == 5)
+                    {
+                        buttonGrabar.ImageIndex = 6;
+                    }
 
+                    else
+                    {
+                        buttonGrabar.ImageIndex = 5;
+                    }
+                        
+                    long ticksActualGrabando = DateTime.Now.Ticks;
 
-                long ticksActualGrabando = DateTime.Now.Ticks;
+                    long ticksTiempoGrabacion = ticksActualGrabando - ticksInicioGrabado;
 
-                long ticksTiempoGrabacion = ticksActualGrabando - ticksInicioGrabado;
+                    var tiempoGrabacion = new TimeSpan(ticksTiempoGrabacion);
 
-                var tiempoGrabacion = new TimeSpan(ticksTiempoGrabacion);
-
-                labelTiempoGrabacion.Text = $"{tiempoGrabacion.Hours.ToString("D2")}:{tiempoGrabacion.Minutes.ToString("D2")}:{tiempoGrabacion.Seconds.ToString("D2")}";
+                    labelTiempoGrabacion.Text = $"{tiempoGrabacion.Hours.ToString("D2")}:{tiempoGrabacion.Minutes.ToString("D2")}:{tiempoGrabacion.Seconds.ToString("D2")}";
+                });
             });
+
+
         }
 
         private void listViewImages_DoubleClick(object sender, EventArgs e)
@@ -963,7 +1154,14 @@ namespace MediaCampturerControlerLib
                 foreach (int indice in listViewIamgenesVideos.SelectedIndices)
                 {
 
-                    System.Diagnostics.Process.Start(listViewIamgenesVideos.Items[indice].Name);
+                    try
+                    {
+                        System.Diagnostics.Process.Start(listViewIamgenesVideos.Items[indice].Name);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(this, "Error, no se puede encontrar el archivo");
+                    }
                 }
 
             }
@@ -1151,12 +1349,11 @@ namespace MediaCampturerControlerLib
                 posicionLabelCntImgVideos = labelCntImgVideos.Location;
                 sizeLabelCntImgVideos = labelCntImgVideos.Size;
 
+
                 ModificarPosicionPicture();
             }
 
-
-
-
+            pictureBoxProgress.BringToFront();
 
         }
         private const int anchoListaImagenes = 230;
@@ -1168,7 +1365,7 @@ namespace MediaCampturerControlerLib
 
                 buttonObtenerVideo.Height = 50;
                 buttonObtenerVideo.Top = this.Height - buttonObtenerVideo.Height - 1;
-                buttonObtenerVideo.Left = (this.Width/2 - (buttonObtenerVideo.Width + labelTiempoGrabacion.Width + buttonGrabar.Width + buttonCapturarImg.Width + 30)/2);
+                buttonObtenerVideo.Left = (this.Width / 2 - (buttonObtenerVideo.Width + labelTiempoGrabacion.Width + buttonGrabar.Width + buttonCapturarImg.Width + 30) / 2);
                 buttonObtenerVideo.BringToFront();
 
 
@@ -1192,7 +1389,7 @@ namespace MediaCampturerControlerLib
 
 
                 buttonCapturarImg.Top = buttonObtenerVideo.Top;
-                buttonCapturarImg.Left = this.buttonAgregarDesdeArchivo.Left - 10 - this.buttonAgregarDesdeArchivo.Width; 
+                buttonCapturarImg.Left = this.buttonAgregarDesdeArchivo.Left - 10 - this.buttonAgregarDesdeArchivo.Width;
                 buttonCapturarImg.BringToFront();
                 buttonCapturarImg.Height = buttonGrabar.Height;
 
@@ -1200,7 +1397,7 @@ namespace MediaCampturerControlerLib
                 LabelCantidadImagenes.Left = buttonCapturarImg.Right - LabelCantidadImagenes.Width - 3;
                 LabelCantidadImagenes.BringToFront();
 
-                int nuevoAncho = Convert.ToInt32(this.Width);// - anchoListaImagenes);
+                int nuevoAncho = Convert.ToInt32(this.Width < MiWebCam.VideoResolution.FrameSize.Width ? this.Width : MiWebCam.VideoResolution.FrameSize.Width);// - anchoListaImagenes);
                 int nuevoAlto = MiWebCam.VideoResolution.FrameSize.Height * nuevoAncho / MiWebCam.VideoResolution.FrameSize.Width;
 
                 if (nuevoAlto < buttonGrabar.Top - 2) //- buttonGrabar.Height
@@ -1244,7 +1441,7 @@ namespace MediaCampturerControlerLib
 
                 listViewIamgenesVideos.Parent = this;
 
-                
+
 
                 buttonMinimizar.Left = videoSourcePlayerCamera.Left + videoSourcePlayerCamera.Width - buttonMinimizar.Width;
                 buttonMinimizar.Top = videoSourcePlayerCamera.Top;
@@ -1281,11 +1478,11 @@ namespace MediaCampturerControlerLib
                 videoSourcePlayerCamera.Size = new Size(nuevoAncho, nuevoAlto);
                 buttonMaximizar.Visible = true;
                 buttonMaximizar.Left = videoSourcePlayerCamera.Right - buttonMaximizar.Width - 2;
-                buttonMaximizar.Top = videoSourcePlayerCamera.Top+ panel1.Top;
+                buttonMaximizar.Top = videoSourcePlayerCamera.Top + panel1.Top;
 
             }
 
-
+            pictureBoxProgress.BringToFront();
 
 
         }
@@ -1320,7 +1517,7 @@ namespace MediaCampturerControlerLib
 
 
             var posicion = new Point(4, panel1.Height - listViewIamgenesVideos.Height - 4);
-            listViewIamgenesVideos.Location = posicion ;
+            listViewIamgenesVideos.Location = posicion;
             listViewIamgenesVideos.BringToFront();
 
 
@@ -1332,7 +1529,7 @@ namespace MediaCampturerControlerLib
             buttonCapturarImg.Size = sizeInicialBtnCapturarImg;
 
             buttonAgregarDesdeArchivo.Visible = true;
-            
+
 
 
             listViewImages.Parent = panel1;
@@ -1341,7 +1538,7 @@ namespace MediaCampturerControlerLib
             listViewImages.Size = sizeInicialListViewImagenes;
 
             posicionInicialListViewImagenes.Y = 0;
-            posicionInicialListViewImagenes.X = panel1.Width - listViewImages.Width-4;
+            posicionInicialListViewImagenes.X = panel1.Width - listViewImages.Width - 4;
             listViewImages.Location = posicionInicialListViewImagenes;
 
 
@@ -1408,7 +1605,7 @@ namespace MediaCampturerControlerLib
 
         private void obtenerFotoDeVideoToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if(listViewIamgenesVideos.SelectedIndices!=null && listViewIamgenesVideos.SelectedIndices.Count > 0)
+            if (listViewIamgenesVideos.SelectedIndices != null && listViewIamgenesVideos.SelectedIndices.Count > 0)
             {
                 var formVideoPlayerVlc = new VideoPlayerVlc(listViewIamgenesVideos.Items[listViewIamgenesVideos.SelectedIndices[0]].Name, path);
                 formVideoPlayerVlc.ImagenesSeleccionadasDeVideo += ImagenesSeleccionadasDeVideo;
@@ -1450,7 +1647,7 @@ namespace MediaCampturerControlerLib
 
         private void UserControlVideoCapturer_SizeChanged(object sender, EventArgs e)
         {
-            ModificarPosicionPicture();
+            //  ModificarPosicionPicture();
         }
 
         private void listViewImages_MouseEnter(object sender, EventArgs e)
@@ -1501,17 +1698,40 @@ namespace MediaCampturerControlerLib
             {
                 var formVideoPlayerVlc = new VideoPlayerVlc(path);
                 formVideoPlayerVlc.ImagenesSeleccionadasDeVideo += ImagenesSeleccionadasDeVideo;
-                if(formVideoPlayerVlc.DialogResult != DialogResult.Cancel)
+                if (formVideoPlayerVlc.DialogResult != DialogResult.Cancel)
                 {
                     formVideoPlayerVlc.ShowDialog(this);
                 }
-                
+
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(this, ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }
+    }
+
+
+    public class ProcesoRealizadoEventArgs : EventArgs
+    {
+        public ProcesoRealizadoEventArgs(Boolean realizado)
+        {
+            Realizado = realizado;
+        }
+
+        public Boolean Realizado { get; set; }
+
+    }
+
+    public class VideoGrabadoEventArgs : EventArgs
+    {
+        public VideoGrabadoEventArgs(String pathVideoOrg)
+        {
+            PathVideoOrg = pathVideoOrg;
+        }
+
+        public String PathVideoOrg { get; set; }
+
     }
 }

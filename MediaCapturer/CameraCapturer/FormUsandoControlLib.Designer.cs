@@ -51,6 +51,7 @@
             this.Name = "FormUsandoControlLib";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormUsandoControlLib";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormUsandoControlLib_FormClosing);
             this.Load += new System.EventHandler(this.FormUsandoControlLib_Load);
             this.ResumeLayout(false);

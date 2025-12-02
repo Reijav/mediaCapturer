@@ -71,38 +71,41 @@
             this.buttonProperties = new System.Windows.Forms.Button();
             this.buttonMaximizar = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
+            this.pictureBoxProgress = new System.Windows.Forms.PictureBox();
             this.contextMenuStripEliminar.SuspendLayout();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxProgress)).BeginInit();
             this.SuspendLayout();
             // 
             // contextMenuStripEliminar
             // 
+            this.contextMenuStripEliminar.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.contextMenuStripEliminar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.eliminarToolStripMenuItem,
             this.obtenerFotoDeVideoToolStripMenuItem,
             this.obtenerFotoDeVideoExternoToolStripMenuItem});
             this.contextMenuStripEliminar.Name = "contextMenuStripEliminar";
-            this.contextMenuStripEliminar.Size = new System.Drawing.Size(237, 70);
+            this.contextMenuStripEliminar.Size = new System.Drawing.Size(285, 76);
             this.contextMenuStripEliminar.Text = "Eliminar";
             // 
             // eliminarToolStripMenuItem
             // 
             this.eliminarToolStripMenuItem.Name = "eliminarToolStripMenuItem";
-            this.eliminarToolStripMenuItem.Size = new System.Drawing.Size(236, 22);
+            this.eliminarToolStripMenuItem.Size = new System.Drawing.Size(284, 24);
             this.eliminarToolStripMenuItem.Text = "Eliminar";
             this.eliminarToolStripMenuItem.Click += new System.EventHandler(this.eliminarToolStripMenuItem_Click);
             // 
             // obtenerFotoDeVideoToolStripMenuItem
             // 
             this.obtenerFotoDeVideoToolStripMenuItem.Name = "obtenerFotoDeVideoToolStripMenuItem";
-            this.obtenerFotoDeVideoToolStripMenuItem.Size = new System.Drawing.Size(236, 22);
+            this.obtenerFotoDeVideoToolStripMenuItem.Size = new System.Drawing.Size(284, 24);
             this.obtenerFotoDeVideoToolStripMenuItem.Text = "Obtener Foto de Video";
             this.obtenerFotoDeVideoToolStripMenuItem.Click += new System.EventHandler(this.obtenerFotoDeVideoToolStripMenuItem_Click);
             // 
             // obtenerFotoDeVideoExternoToolStripMenuItem
             // 
             this.obtenerFotoDeVideoExternoToolStripMenuItem.Name = "obtenerFotoDeVideoExternoToolStripMenuItem";
-            this.obtenerFotoDeVideoExternoToolStripMenuItem.Size = new System.Drawing.Size(236, 22);
+            this.obtenerFotoDeVideoExternoToolStripMenuItem.Size = new System.Drawing.Size(284, 24);
             this.obtenerFotoDeVideoExternoToolStripMenuItem.Text = "Obtener Foto de Video Externo";
             this.obtenerFotoDeVideoExternoToolStripMenuItem.Click += new System.EventHandler(this.obtenerFotoDeVideoExternoToolStripMenuItem_Click);
             // 
@@ -128,18 +131,20 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(13, 14);
+            this.label1.Location = new System.Drawing.Point(17, 17);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(75, 13);
+            this.label1.Size = new System.Drawing.Size(141, 17);
             this.label1.TabIndex = 10;
-            this.label1.Text = "Dispositivos";
+            this.label1.Text = "Dispositivos Video";
             // 
             // comboBoxDispositivos
             // 
             this.comboBoxDispositivos.FormattingEnabled = true;
-            this.comboBoxDispositivos.Location = new System.Drawing.Point(103, 13);
+            this.comboBoxDispositivos.Location = new System.Drawing.Point(173, 16);
+            this.comboBoxDispositivos.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.comboBoxDispositivos.Name = "comboBoxDispositivos";
-            this.comboBoxDispositivos.Size = new System.Drawing.Size(271, 21);
+            this.comboBoxDispositivos.Size = new System.Drawing.Size(324, 24);
             this.comboBoxDispositivos.TabIndex = 9;
             this.comboBoxDispositivos.SelectedIndexChanged += new System.EventHandler(this.comboBoxDispositivos_SelectedIndexChanged);
             // 
@@ -157,26 +162,29 @@
             // comboBoxCapabilitis
             // 
             this.comboBoxCapabilitis.FormattingEnabled = true;
-            this.comboBoxCapabilitis.Location = new System.Drawing.Point(656, 12);
+            this.comboBoxCapabilitis.Location = new System.Drawing.Point(875, 15);
+            this.comboBoxCapabilitis.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.comboBoxCapabilitis.Name = "comboBoxCapabilitis";
-            this.comboBoxCapabilitis.Size = new System.Drawing.Size(271, 21);
+            this.comboBoxCapabilitis.Size = new System.Drawing.Size(360, 24);
             this.comboBoxCapabilitis.TabIndex = 16;
             // 
             // comboBoxInputs
             // 
             this.comboBoxInputs.FormattingEnabled = true;
-            this.comboBoxInputs.Location = new System.Drawing.Point(434, 11);
+            this.comboBoxInputs.Location = new System.Drawing.Point(579, 14);
+            this.comboBoxInputs.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.comboBoxInputs.Name = "comboBoxInputs";
-            this.comboBoxInputs.Size = new System.Drawing.Size(151, 21);
+            this.comboBoxInputs.Size = new System.Drawing.Size(200, 24);
             this.comboBoxInputs.TabIndex = 17;
             // 
             // labelInput
             // 
             this.labelInput.AutoSize = true;
             this.labelInput.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelInput.Location = new System.Drawing.Point(384, 15);
+            this.labelInput.Location = new System.Drawing.Point(512, 18);
+            this.labelInput.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelInput.Name = "labelInput";
-            this.labelInput.Size = new System.Drawing.Size(42, 13);
+            this.labelInput.Size = new System.Drawing.Size(52, 17);
             this.labelInput.TabIndex = 18;
             this.labelInput.Text = "Inputs";
             // 
@@ -184,9 +192,10 @@
             // 
             this.labelCalidad.AutoSize = true;
             this.labelCalidad.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelCalidad.Location = new System.Drawing.Point(598, 15);
+            this.labelCalidad.Location = new System.Drawing.Point(797, 18);
+            this.labelCalidad.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelCalidad.Name = "labelCalidad";
-            this.labelCalidad.Size = new System.Drawing.Size(52, 13);
+            this.labelCalidad.Size = new System.Drawing.Size(67, 17);
             this.labelCalidad.TabIndex = 19;
             this.labelCalidad.Text = "Formato";
             // 
@@ -201,10 +210,11 @@
             this.panel1.Controls.Add(this.listViewIamgenesVideos);
             this.panel1.Controls.Add(this.listViewImages);
             this.panel1.Controls.Add(this.videoSourcePlayerCamera);
-            this.panel1.Location = new System.Drawing.Point(0, 143);
-            this.panel1.MinimumSize = new System.Drawing.Size(600, 314);
+            this.panel1.Location = new System.Drawing.Point(0, 176);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel1.MinimumSize = new System.Drawing.Size(800, 386);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1194, 638);
+            this.panel1.Size = new System.Drawing.Size(1592, 785);
             this.panel1.TabIndex = 20;
             // 
             // labelCntImgVideos
@@ -212,9 +222,10 @@
             this.labelCntImgVideos.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.labelCntImgVideos.AutoSize = true;
             this.labelCntImgVideos.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelCntImgVideos.Location = new System.Drawing.Point(847, 486);
+            this.labelCntImgVideos.Location = new System.Drawing.Point(1129, 598);
+            this.labelCntImgVideos.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelCntImgVideos.Name = "labelCntImgVideos";
-            this.labelCntImgVideos.Size = new System.Drawing.Size(14, 13);
+            this.labelCntImgVideos.Size = new System.Drawing.Size(17, 17);
             this.labelCntImgVideos.TabIndex = 24;
             this.labelCntImgVideos.Text = "0";
             // 
@@ -225,10 +236,11 @@
             this.listViewIamgenesVideos.ContextMenuStrip = this.contextMenuStripEliminar;
             this.listViewIamgenesVideos.HideSelection = false;
             this.listViewIamgenesVideos.LargeImageList = this.imageListVideos;
-            this.listViewIamgenesVideos.Location = new System.Drawing.Point(12, 501);
-            this.listViewIamgenesVideos.MinimumSize = new System.Drawing.Size(320, 121);
+            this.listViewIamgenesVideos.Location = new System.Drawing.Point(16, 617);
+            this.listViewIamgenesVideos.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.listViewIamgenesVideos.MinimumSize = new System.Drawing.Size(425, 148);
             this.listViewIamgenesVideos.Name = "listViewIamgenesVideos";
-            this.listViewIamgenesVideos.Size = new System.Drawing.Size(849, 121);
+            this.listViewIamgenesVideos.Size = new System.Drawing.Size(1131, 148);
             this.listViewIamgenesVideos.SmallImageList = this.imageListVideos;
             this.listViewIamgenesVideos.Sorting = System.Windows.Forms.SortOrder.Descending;
             this.listViewIamgenesVideos.TabIndex = 18;
@@ -244,10 +256,11 @@
             this.listViewImages.ContextMenuStrip = this.contextMenuStripEliminar;
             this.listViewImages.HideSelection = false;
             this.listViewImages.LargeImageList = this.imageListCaptured;
-            this.listViewImages.Location = new System.Drawing.Point(870, 4);
-            this.listViewImages.MinimumSize = new System.Drawing.Size(100, 360);
+            this.listViewImages.Location = new System.Drawing.Point(1160, 5);
+            this.listViewImages.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.listViewImages.MinimumSize = new System.Drawing.Size(132, 442);
             this.listViewImages.Name = "listViewImages";
-            this.listViewImages.Size = new System.Drawing.Size(311, 618);
+            this.listViewImages.Size = new System.Drawing.Size(413, 760);
             this.listViewImages.SmallImageList = this.imageListCaptured;
             this.listViewImages.Sorting = System.Windows.Forms.SortOrder.Descending;
             this.listViewImages.TabIndex = 17;
@@ -258,9 +271,11 @@
             // 
             // videoSourcePlayerCamera
             // 
-            this.videoSourcePlayerCamera.Location = new System.Drawing.Point(12, 4);
+            this.videoSourcePlayerCamera.KeepAspectRatio = true;
+            this.videoSourcePlayerCamera.Location = new System.Drawing.Point(16, 5);
+            this.videoSourcePlayerCamera.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.videoSourcePlayerCamera.Name = "videoSourcePlayerCamera";
-            this.videoSourcePlayerCamera.Size = new System.Drawing.Size(849, 479);
+            this.videoSourcePlayerCamera.Size = new System.Drawing.Size(1132, 590);
             this.videoSourcePlayerCamera.TabIndex = 25;
             this.videoSourcePlayerCamera.Text = "videoSourcePlayer1";
             this.videoSourcePlayerCamera.VideoSource = null;
@@ -269,9 +284,10 @@
             // 
             this.labelTiempoGrabacion.AutoSize = true;
             this.labelTiempoGrabacion.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelTiempoGrabacion.Location = new System.Drawing.Point(312, 77);
+            this.labelTiempoGrabacion.Location = new System.Drawing.Point(416, 95);
+            this.labelTiempoGrabacion.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelTiempoGrabacion.Name = "labelTiempoGrabacion";
-            this.labelTiempoGrabacion.Size = new System.Drawing.Size(96, 26);
+            this.labelTiempoGrabacion.Size = new System.Drawing.Size(120, 31);
             this.labelTiempoGrabacion.TabIndex = 21;
             this.labelTiempoGrabacion.Text = "00:00:00";
             // 
@@ -287,9 +303,10 @@
             // 
             this.buttonMinimizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonMinimizar.Image = global::MediaCampturerControlerLib.Properties.Resources.iconfinder_fullscreen_exit_326649;
-            this.buttonMinimizar.Location = new System.Drawing.Point(1150, 9);
+            this.buttonMinimizar.Location = new System.Drawing.Point(1533, 11);
+            this.buttonMinimizar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonMinimizar.Name = "buttonMinimizar";
-            this.buttonMinimizar.Size = new System.Drawing.Size(31, 27);
+            this.buttonMinimizar.Size = new System.Drawing.Size(41, 33);
             this.buttonMinimizar.TabIndex = 20;
             this.buttonMinimizar.UseVisualStyleBackColor = true;
             this.buttonMinimizar.Click += new System.EventHandler(this.buttonMinimizar_Click);
@@ -300,10 +317,11 @@
             this.buttonAgregarDesdeArchivo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonAgregarDesdeArchivo.Image = ((System.Drawing.Image)(resources.GetObject("buttonAgregarDesdeArchivo.Image")));
             this.buttonAgregarDesdeArchivo.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.buttonAgregarDesdeArchivo.Location = new System.Drawing.Point(998, 42);
+            this.buttonAgregarDesdeArchivo.Location = new System.Drawing.Point(1331, 52);
+            this.buttonAgregarDesdeArchivo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonAgregarDesdeArchivo.Name = "buttonAgregarDesdeArchivo";
-            this.buttonAgregarDesdeArchivo.Padding = new System.Windows.Forms.Padding(20, 0, 20, 0);
-            this.buttonAgregarDesdeArchivo.Size = new System.Drawing.Size(180, 79);
+            this.buttonAgregarDesdeArchivo.Padding = new System.Windows.Forms.Padding(27, 0, 27, 0);
+            this.buttonAgregarDesdeArchivo.Size = new System.Drawing.Size(240, 97);
             this.buttonAgregarDesdeArchivo.TabIndex = 22;
             this.buttonAgregarDesdeArchivo.Text = "Agregar Foto";
             this.buttonAgregarDesdeArchivo.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -316,10 +334,11 @@
             this.buttonGrabar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.buttonGrabar.ImageIndex = 1;
             this.buttonGrabar.ImageList = this.imageListIconos;
-            this.buttonGrabar.Location = new System.Drawing.Point(454, 40);
+            this.buttonGrabar.Location = new System.Drawing.Point(605, 49);
+            this.buttonGrabar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonGrabar.Name = "buttonGrabar";
-            this.buttonGrabar.Padding = new System.Windows.Forms.Padding(20, 0, 20, 0);
-            this.buttonGrabar.Size = new System.Drawing.Size(198, 79);
+            this.buttonGrabar.Padding = new System.Windows.Forms.Padding(27, 0, 27, 0);
+            this.buttonGrabar.Size = new System.Drawing.Size(264, 97);
             this.buttonGrabar.TabIndex = 13;
             this.buttonGrabar.Text = "Grabar Video";
             this.buttonGrabar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -333,10 +352,11 @@
             this.buttonCapturarImg.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.buttonCapturarImg.ImageIndex = 2;
             this.buttonCapturarImg.ImageList = this.imageListIconos;
-            this.buttonCapturarImg.Location = new System.Drawing.Point(786, 41);
+            this.buttonCapturarImg.Location = new System.Drawing.Point(1048, 50);
+            this.buttonCapturarImg.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonCapturarImg.Name = "buttonCapturarImg";
-            this.buttonCapturarImg.Padding = new System.Windows.Forms.Padding(20, 0, 20, 0);
-            this.buttonCapturarImg.Size = new System.Drawing.Size(206, 79);
+            this.buttonCapturarImg.Padding = new System.Windows.Forms.Padding(27, 0, 27, 0);
+            this.buttonCapturarImg.Size = new System.Drawing.Size(275, 97);
             this.buttonCapturarImg.TabIndex = 12;
             this.buttonCapturarImg.Text = "Capturar Imagen";
             this.buttonCapturarImg.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -349,10 +369,11 @@
             this.buttonObtenerVideo.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.buttonObtenerVideo.ImageIndex = 3;
             this.buttonObtenerVideo.ImageList = this.imageListIconos;
-            this.buttonObtenerVideo.Location = new System.Drawing.Point(12, 40);
+            this.buttonObtenerVideo.Location = new System.Drawing.Point(16, 49);
+            this.buttonObtenerVideo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonObtenerVideo.Name = "buttonObtenerVideo";
-            this.buttonObtenerVideo.Padding = new System.Windows.Forms.Padding(20, 0, 20, 0);
-            this.buttonObtenerVideo.Size = new System.Drawing.Size(258, 79);
+            this.buttonObtenerVideo.Padding = new System.Windows.Forms.Padding(27, 0, 27, 0);
+            this.buttonObtenerVideo.Size = new System.Drawing.Size(344, 97);
             this.buttonObtenerVideo.TabIndex = 11;
             this.buttonObtenerVideo.Text = "Conectar Con Dispositivo";
             this.buttonObtenerVideo.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -364,17 +385,19 @@
             this.LabelCantidadImagenes.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.LabelCantidadImagenes.AutoSize = true;
             this.LabelCantidadImagenes.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LabelCantidadImagenes.Location = new System.Drawing.Point(1164, 127);
+            this.LabelCantidadImagenes.Location = new System.Drawing.Point(1552, 156);
+            this.LabelCantidadImagenes.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LabelCantidadImagenes.Name = "LabelCantidadImagenes";
-            this.LabelCantidadImagenes.Size = new System.Drawing.Size(14, 13);
+            this.LabelCantidadImagenes.Size = new System.Drawing.Size(17, 17);
             this.LabelCantidadImagenes.TabIndex = 23;
             this.LabelCantidadImagenes.Text = "0";
             // 
             // buttonProperties
             // 
-            this.buttonProperties.Location = new System.Drawing.Point(298, 41);
+            this.buttonProperties.Location = new System.Drawing.Point(397, 50);
+            this.buttonProperties.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonProperties.Name = "buttonProperties";
-            this.buttonProperties.Size = new System.Drawing.Size(75, 23);
+            this.buttonProperties.Size = new System.Drawing.Size(100, 28);
             this.buttonProperties.TabIndex = 24;
             this.buttonProperties.Text = "button1";
             this.buttonProperties.UseVisualStyleBackColor = true;
@@ -384,9 +407,10 @@
             // buttonMaximizar
             // 
             this.buttonMaximizar.Image = global::MediaCampturerControlerLib.Properties.Resources.iconfinder_fullscreen_expand_maximize_full_screen_3994367;
-            this.buttonMaximizar.Location = new System.Drawing.Point(1101, 9);
+            this.buttonMaximizar.Location = new System.Drawing.Point(1468, 11);
+            this.buttonMaximizar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonMaximizar.Name = "buttonMaximizar";
-            this.buttonMaximizar.Size = new System.Drawing.Size(31, 27);
+            this.buttonMaximizar.Size = new System.Drawing.Size(41, 33);
             this.buttonMaximizar.TabIndex = 26;
             this.buttonMaximizar.UseVisualStyleBackColor = true;
             this.buttonMaximizar.Click += new System.EventHandler(this.buttonMaximizar_Click);
@@ -394,17 +418,33 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(679, 77);
+            this.label2.Location = new System.Drawing.Point(905, 95);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(35, 13);
+            this.label2.Size = new System.Drawing.Size(53, 16);
             this.label2.TabIndex = 27;
-            this.label2.Text = "label2";
+            this.label2.Text = "labelJP";
             this.label2.Visible = false;
+            // 
+            // pictureBoxProgress
+            // 
+            this.pictureBoxProgress.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.pictureBoxProgress.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBoxProgress.Image = ((System.Drawing.Image)(resources.GetObject("pictureBoxProgress.Image")));
+            this.pictureBoxProgress.Location = new System.Drawing.Point(671, 369);
+            this.pictureBoxProgress.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBoxProgress.Name = "pictureBoxProgress";
+            this.pictureBoxProgress.Size = new System.Drawing.Size(251, 226);
+            this.pictureBoxProgress.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBoxProgress.TabIndex = 28;
+            this.pictureBoxProgress.TabStop = false;
+            this.pictureBoxProgress.Visible = false;
             // 
             // UserControlVideoCapturer
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.pictureBoxProgress);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.buttonMaximizar);
             this.Controls.Add(this.buttonProperties);
@@ -422,13 +462,15 @@
             this.Controls.Add(this.buttonObtenerVideo);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.comboBoxDispositivos);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "UserControlVideoCapturer";
-            this.Size = new System.Drawing.Size(1194, 784);
+            this.Size = new System.Drawing.Size(1592, 965);
             this.Load += new System.EventHandler(this.UserControlVideoCapturer_Load);
             this.SizeChanged += new System.EventHandler(this.UserControlVideoCapturer_SizeChanged);
             this.contextMenuStripEliminar.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxProgress)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -466,5 +508,6 @@
         private System.Windows.Forms.Button buttonMaximizar;
         private System.Windows.Forms.ToolStripMenuItem obtenerFotoDeVideoExternoToolStripMenuItem;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.PictureBox pictureBoxProgress;
     }
 }
